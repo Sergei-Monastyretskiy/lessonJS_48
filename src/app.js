@@ -5,6 +5,8 @@ const passport = require('passport');
 const routes = require('./routes');
 const authRoutes = require('./routes/auth');
 const apiUsersRoutes = require('./routes/api-users');
+const apiCursorsRoutes = require('./routes/api-cursors');
+const apiStatsRoutes = require('./routes/api-stats');
 const passportConfig = require('./config/passport-config');
 
 const app = express();
@@ -47,6 +49,12 @@ app.use('/auth', authRoutes);
 
 // Підключення API маршрутів для CRUD операцій
 app.use('/api/users', apiUsersRoutes);
+
+// Підключення API маршрутів для роботи з курсорами
+app.use('/api/cursors', apiCursorsRoutes);
+
+// Підключення API маршрутів для статистики та агрегацій
+app.use('/api/stats', apiStatsRoutes);
 
 // Підключення інших маршрутів
 app.use('/', routes);
